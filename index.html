@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O&amp;M（運用・保守・点検）ワイヤーフレーム | テクノナガイソラーレ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange: #e85a17;
+      --black: #111111;
+      --text: #222222;
+      --muted: #5a5a5a;
+      --line: #d9d9d9;
+      --gray: #efefef;
+      --gray-2: #f6f6f6;
+      --white: #ffffff;
+      --max: 1080px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans JP", sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      background: var(--orange);
+      clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+    }
+    .logo-text { font-size: 14px; }
+    .logo-en {
+      display: block;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--black);
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .btn-fill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--orange);
+      color: var(--white);
+      padding: 12px 28px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--black);
+      background: transparent;
+      padding: 8px 7px;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .menu-btn span {
+      display: block;
+      height: 1.5px;
+      background: var(--black);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--gray);
+      padding: 88px 0 92px;
+    }
+    .hero-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--orange);
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+    }
+    .hero-jp {
+      margin-top: 10px;
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 700;
+    }
+    .hero-lead {
+      margin-top: 28px;
+      max-width: 640px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+    .hero-sub {
+      margin-top: 12px;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    /* Sections */
+    .section { padding: 88px 0; }
+    .section-gray { background: var(--gray-2); }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+    .h2 {
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 900;
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+    }
+    .lead {
+      margin-top: 16px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .ph {
+      background: var(--gray);
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8a8a8a;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-align: center;
+      padding: 24px;
+    }
+    .ph-tall { min-height: 320px; }
+
+    .bullets { margin-top: 20px; }
+    .bullets li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 10px;
+    }
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 7px;
+      height: 7px;
+      background: var(--orange);
+    }
+
+    /* Problem checks */
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .check {
+      border: 1px solid var(--line);
+      background: var(--white);
+      padding: 20px 22px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .box {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--black);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .check strong { display: block; font-size: 15px; }
+    .check span { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 36px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 16px 18px;
+      text-align: left;
+      vertical-align: top;
+    }
+    thead th {
+      background: var(--gray);
+      font-weight: 700;
+    }
+    thead th:nth-child(3) {
+      background: #1a1a1a;
+      color: var(--white);
+    }
+    tbody tr:nth-child(even) { background: var(--gray-2); }
+    .th-label { width: 18%; font-weight: 700; }
+
+    /* Case */
+    .case {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 24px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 24px;
+      margin-top: 28px;
+    }
+    .case-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--orange);
+    }
+    .case-title { font-weight: 700; margin: 6px 0 8px; }
+
+    /* Feature cards */
+    .cards-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      background: var(--white);
+      padding: 28px 28px 24px;
+      min-height: 240px;
+    }
+    .num {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--orange);
+    }
+    .card h3 {
+      font-size: 18px;
+      font-weight: 900;
+      margin: 8px 0 14px;
+      line-height: 1.45;
+    }
+
+    /* Flow */
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 40px;
+    }
+    .step {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 20px 16px 18px;
+      position: relative;
+      min-height: 210px;
+    }
+    .step-no {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: var(--black);
+    }
+    .step h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 12px 0 8px;
+      line-height: 1.4;
+    }
+    .step p { font-size: 12px; color: var(--muted); line-height: 1.65; }
+    .step::after {
+      content: "→";
+      position: absolute;
+      right: -11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #b0b0b0;
+      font-size: 16px;
+      z-index: 1;
+    }
+    .step:last-child::after { content: none; }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px 48px;
+      margin-top: 40px;
+    }
+    .faq h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .faq p { font-size: 14px; color: var(--muted); }
+
+    /* CTA */
+    .cta {
+      background: var(--black);
+      color: var(--white);
+      padding: 56px 0;
+      text-align: center;
+    }
+    .cta h2 { font-size: 28px; font-weight: 900; }
+    .cta p { margin: 12px auto 24px; color: #cfcfcf; max-width: 560px; }
+
+    /* Related */
+    .related {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .rel {
+      background: var(--gray);
+      min-height: 140px;
+      padding: 22px 20px;
+      position: relative;
+    }
+    .rel-en {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+    .rel-jp { font-size: 13px; margin-top: 4px; }
+    .rel-no {
+      position: absolute;
+      right: 16px;
+      bottom: 10px;
+      font-size: 36px;
+      font-weight: 900;
+      color: #d4d4d4;
+      line-height: 1;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--gray);
+      padding: 56px 0 28px;
+      font-size: 13px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 40px;
+    }
+    .footer h4 { font-weight: 700; margin-bottom: 12px; }
+    .footer li { margin-bottom: 8px; color: var(--muted); }
+    .copy {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      text-align: right;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #8a8a8a;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .nav { display: none; }
+      .menu-btn { display: flex; }
+      .split, .check-grid, .cards-2, .faq-grid, .footer-top, .related {
+        grid-template-columns: 1fr;
+      }
+      .flow { grid-template-columns: 1fr; }
+      .step::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -18px; transform: translateX(-50%); }
+      .case { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Global Header -->
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>
+          <span class="logo-text">テクノナガイソラーレ</span>
+          <span class="logo-en">TECHNO NAGAI SOLARE</span>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="#">会社案内</a>
+        <a href="#">サービス</a>
+        <a href="#">お知らせ</a>
+        <a href="#">お問い合わせ</a>
+        <a class="btn-outline" href="#cta">お問い合わせ</a>
+      </nav>
+      <button class="menu-btn" type="button" aria-label="メニュー">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. Hero -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="hero-tag">O&amp;M / MAINTENANCE</p>
+      <h1>O&amp;M SERVICE</h1>
+      <p class="hero-jp">法人向けO&amp;M（運用・保守・点検・リパワリング）</p>
+      <p class="hero-lead">設置して終わりではない。<br />長期間の安定発電を守る、信頼のO&amp;M・保守点検。</p>
+      <p class="hero-sub">早期発見で発電ロスを防ぎ、設備の資産価値を長持ちさせる。遠隔監視・定期点検・リパワリングまで、新潟の積雪地域で培った現場力で一気通貫に支えます。</p>
+      <div class="hero-actions">
+        <a class="btn-fill" href="#cta">無料で点検・運用相談する</a>
+        <a class="btn-outline" href="#flow">対応の流れを見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Problem -->
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">PROBLEM</p>
+      <h2 class="h2">このようなお悩みはありませんか？</h2>
+      <p class="lead">太陽光発電は「設置して終わり」ではありません。20年以上運用する設備です。次のいずれかに当てはまる場合は、発電ロスが静かに積み上がっている可能性があります。</p>
+      <div class="check-grid">
+        <div class="check">
+          <span class="box" aria-hidden="true"></span>
+          <div>
+            <strong>発電量が落ちている気がする</strong>
+            <span>前年比で売電・自家消費量が下がっている。原因が汚れか故障か分からない。</span>
+          </div>
+        </div>
+        <div class="check">
+          <span class="box" aria-hidden="true"></span>
+          <div>
+            <strong>PCSエラーが出ている／頻発している</strong>
+            <span>表示を消して様子見している。再発時の一次切り分けができていない。</span>
+          </div>
+        </div>
+        <div class="check">
+          <span class="box" aria-hidden="true"></span>
+          <div>
+            <strong>設置から10年以上、本格点検をしていない</strong>
+            <span>保証切れ・部品製造終了が近づいている。更新計画がない。</span>
+          </div>
+        </div>
+        <div class="check">
+          <span class="box" aria-hidden="true"></span>
+          <div>
+            <strong>遠隔監視装置はあるが、確認できていない</strong>
+            <span>アラートメールを見落としている。監視があっても現場確認まで届いていない。</span>
+          </div>
+        </div>
+        <div class="check">
+          <span class="box" aria-hidden="true"></span>
+          <div>
+            <strong>メーカー撤退・製造終了で今後が不安</strong>
+            <span>同じ型番の交換が難しい。代替機選定とストリング再設計が必要そう。</span>
+          </div>
+        </div>
+        <div class="check">
+          <span class="box" aria-hidden="true"></span>
+          <div>
+            <strong>他社施工物件で、相談先が見つからない</strong>
+            <span>施工会社が対応できない／閉業している。FIT変更や連系手続きも自社では難しい。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Concept & Value -->
+  <section class="section section-gray">
+    <div class="wrap">
+      <p class="kicker">CONCEPT</p>
+      <h2 class="h2">O&amp;Mとは？ 早期発見こそが本質的な価値です</h2>
+      <div class="split" style="margin-top: 40px;">
+        <div>
+          <p style="font-weight:700; font-size:18px; line-height:1.6;">単なる修理・点検ではありません。<br />「遠隔監視 × 現地点検 × 最適提案」で、止まらない発電所をつくります。</p>
+          <ul class="bullets">
+            <li>O&amp;M = Operation（運用）&amp; Maintenance（保守・点検）。日常の監視から定期点検、故障対応、設備更新までを含む。</li>
+            <li>価値の中心は「壊れたものを直すこと」より、「異常・発電停止を早期に見つけること」。</li>
+            <li>点検で「異常なし」と確認できること自体が、売電・自家消費の継続を保証する価値になる。</li>
+            <li>10年超の設備では、修理単体ではなくストリング見直し・PCS全台交換などのリパワリング提案まで含む。</li>
+          </ul>
+        </div>
+        <div class="ph ph-tall">
+          IMAGE / DIAGRAM<br />遠隔監視 × 現地点検 × 最適提案<br />（概念図プレースホルダ）
+        </div>
+      </div>
+
+      <div class="split" style="margin-top: 64px;">
+        <div class="ph ph-tall">
+          IMAGE / CASE GRAPHIC<br />ブレーカー遮断で<br />半年間発電停止に気付かなかった事例
+        </div>
+        <div>
+          <p class="kicker">RISK vs VALUE</p>
+          <h3 class="h2" style="font-size:26px;">放置は、静かに損失を積み上げます</h3>
+          <p class="lead">PCSエラーやブレーカー遮断は、現場に行かなければ分かりません。遠隔監視を見ていなければ、発電が止まっていても「設置したまま」に見えます。</p>
+          <div class="case">
+            <div>
+              <p class="case-label">CASE</p>
+              <p class="case-title">半年間の発電停止</p>
+            </div>
+            <p>ブレーカー遮断により発電が止まっていたにもかかわらず、半年間気づかなかった事例があります。その間の売電・自家消費損失は、点検費用を大きく上回ります。異常の有無を定期的に確認する仕組みがないことが、最大のリスクです。</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="h2" style="font-size:26px; margin-top:64px;">放置した場合と、O&amp;Mを入れた場合</h3>
+      <table>
+        <thead>
+          <tr>
+            <th class="th-label">比較項目</th>
+            <th>点検・監視が機能していない状態</th>
+            <th>テクノナガイソラーレのO&amp;M</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="th-label">異常の発見</td>
+            <td>請求書や目視の後追い。停止に数ヶ月気づかないことがある</td>
+            <td>遠隔監視アラートと定期点検で、停止を早期に捕捉</td>
+          </tr>
+          <tr>
+            <td class="th-label">発電ロス</td>
+            <td>停止期間が長いほど、売電収入・自家消費削減額が消失</td>
+            <td>停止時間を最小化し、20年運用の収益を守る</td>
+          </tr>
+          <tr>
+            <td class="th-label">修繕コスト</td>
+            <td>小異常が重大故障へ発展し、一括交換になりやすい</td>
+            <td>予防保全と段階的な更新でライフサイクルコストを抑制</td>
+          </tr>
+          <tr>
+            <td class="th-label">設備の資産価値</td>
+            <td>老朽化・メーカー撤退で更新困難。稼働率が下がる</td>
+            <td>リパワリングで構成を最適化し、長期稼働を設計し直す</td>
+          </tr>
+          <tr>
+            <td class="th-label">手続き負担</td>
+            <td>FIT変更・系統連系・使用前自己確認を所有者自身で対応</td>
+            <td>申請から工事、運転再開までワンストップ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. Four strengths -->
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">STRENGTHS</p>
+      <h2 class="h2">テクノナガイソラーレのO&amp;M 4つの強み</h2>
+      <p class="lead">監視・点検・施工・申請を分断せず、一つの現場チームでつなぎます。修理で終わらせず、その先の発電量まで設計します。</p>
+      <div class="cards-2">
+        <article class="card">
+          <p class="num">01</p>
+          <h3>遠隔監視連携による<br />早期異常アラート＆対応</h3>
+          <ul class="bullets">
+            <li>遠隔監視装置と連携し、発電停止・PCSエラーを早期に捕捉</li>
+            <li>アラート後の一次切り分けから現地点検・修理まで一気通貫</li>
+            <li>「異常なし」の定期確認も含め、監視を見て終わりにしない運用</li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="num">02</p>
+          <h3>機器交換に留まらない<br />「最適リパワリング設計」</h3>
+          <ul class="bullets">
+            <li>10年超設備、メーカー製造終了・撤退にも代替機で再設計</li>
+            <li>ストリング構成の見直し、PCS全台交換など長期最適化を提案</li>
+            <li>同じものを入れる修理ではなく、発電量と保守性を上げる更新</li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="num">03</p>
+          <h3>新潟の積雪地域で培った<br />雪害対策の現場ノウハウ</h3>
+          <ul class="bullets">
+            <li>屋根雪による配線断線、架台・パネルの積雪破損リスクに対応</li>
+            <li>雪国10年以上・施工800件超の現場知見を点検項目に反映</li>
+            <li>融雪後に顕在化する不具合も、季節を見た点検計画で先回り</li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="num">04</p>
+          <h3>他社施工OK。<br />申請・手続きまでワンストップ</h3>
+          <ul class="bullets">
+            <li>他社施工物件の相談・O&amp;M受託に対応</li>
+            <li>FIT変更申請、系統連系手続き、使用前自己確認まで一貫対応</li>
+            <li>所有者・施設管理者が社内で抱えなくてよい状態をつくる</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Flow -->
+  <section class="section section-gray" id="flow">
+    <div class="wrap">
+      <p class="kicker">FLOW</p>
+      <h2 class="h2">リパワリング・設備更新の流れ</h2>
+      <p class="lead">故障・老朽化の相談から、最適設計・各種申請・工事・運転再開まで。点検だけ、工事だけ、申請だけ、で分断しません。</p>
+      <div class="flow">
+        <div class="step">
+          <p class="step-no">01</p>
+          <h3>現状診断</h3>
+          <p>ヒアリング、遠隔データの確認、現地調査。PCSエラー・配線・架台・積雪影響まで含めて現状を切り分けます。</p>
+        </div>
+        <div class="step">
+          <p class="step-no">02</p>
+          <h3>最適設計・提案</h3>
+          <p>修理／部分交換／ストリング見直し／全台リパワリングから、発電量とコストの最適解を提示します。</p>
+        </div>
+        <div class="step">
+          <p class="step-no">03</p>
+          <h3>申請・手続き</h3>
+          <p>FIT変更申請、系統連系手続き、使用前自己確認など、運転再開に必要な行政・電力手続きを代行します。</p>
+        </div>
+        <div class="step">
+          <p class="step-no">04</p>
+          <h3>工事・更新</h3>
+          <p>機器交換・配線改修・架台補修を施工。積雪時期を避けた工程設計など、現場条件に合わせます。</p>
+        </div>
+        <div class="step">
+          <p class="step-no">05</p>
+          <h3>運転再開・継続O&amp;M</h3>
+          <p>試運転後、遠隔監視と定期点検の運用へ。異常なし確認を含む継続監視で、次の停止を防ぎます。</p>
+        </div>
+      </div>
+      <p class="note">※定期点検のみ、遠隔監視追加のみ、PCS交換のみ、など工程の一部受託も可能です。</p>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">FAQ</p>
+      <h2 class="h2">よくあるご質問</h2>
+      <div class="faq-grid">
+        <article class="faq">
+          <h3>Q. 毎年点検は必要ですか？</h3>
+          <p>A. 屋外設備は風雨・積雪・温度変化で劣化が進みます。年1回以上の現地点検を推奨します。FIT・電気事業法令上の安全管理の観点でも、定期的な異常確認が有効です。「異常なし」の記録自体が、20年運用の証拠になります。</p>
+        </article>
+        <article class="faq">
+          <h3>Q. 遠隔監視があれば点検は不要ですか？</h3>
+          <p>A. 不要ではありません。遠隔監視は発電量やエラーの早期発見に有効ですが、配線断線・架台変形・パネル破損・コネクタ腐食などは現地でしか分かりません。監視と現地点検を組み合わせて初めて、停止を防げます。</p>
+        </article>
+        <article class="faq">
+          <h3>Q. 他社施工の設備でも対応できますか？</h3>
+          <p>A. 対応できます。図面・監視データが残っていない案件でも、現地調査から入ります。施工会社の閉業・対応終了後の受け皿として、O&amp;Mと更新工事の両方を受託しています。</p>
+        </article>
+        <article class="faq">
+          <h3>Q. メーカーが撤退していても更新できますか？</h3>
+          <p>A. できます。同一型番にこだわらず、ストリング構成を見直した代替PCS・パネルで再設計します。これがリパワリングです。製造終了品の無理な互換交換より、長期の発電量と保守性を優先します。</p>
+        </article>
+        <article class="faq">
+          <h3>Q. 点検で異常がなかったら、費用は無駄ですか？</h3>
+          <p>A. 無駄ではありません。半年間の発電停止に気づかなかった事例では、損失が点検費を大きく上回ります。「異常なし」を確認できることが、売電・自家消費を止めないための保険です。</p>
+        </article>
+        <article class="faq">
+          <h3>Q. 積雪地域ならではの点検項目はありますか？</h3>
+          <p>A. あります。屋根雪による配線断線、架台・パネルの積雪荷重、雪下ろし時の踏み割れ、融雪後のコネクタ浸水などを重点確認します。新潟で10年以上太陽光を扱ってきた現場知見を点検に反映しています。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Footer & related -->
+  <section class="cta" id="cta">
+    <div class="wrap">
+      <h2>まずは、設備の状態を聞かせてください</h2>
+      <p>他社施工・メーカー撤退・図面不明でも構いません。遠隔監視の有無、設置年、エラー状況から、点検・O&amp;M・リパワリングの最適ルートをご提案します。</p>
+      <a class="btn-fill" href="#">お問い合わせ・無料相談</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h2">関連サービス</h2>
+      <div class="related">
+        <a class="rel" href="#">
+          <p class="rel-en">COMMERCIAL SOLAR</p>
+          <p class="rel-jp">法人向け太陽光</p>
+          <span class="rel-no">01</span>
+        </a>
+        <a class="rel" href="#">
+          <p class="rel-en">HOME SOLAR</p>
+          <p class="rel-jp">住宅向け太陽光</p>
+          <span class="rel-no">02</span>
+        </a>
+        <a class="rel" href="#">
+          <p class="rel-en">GRID STORAGE</p>
+          <p class="rel-jp">系統用蓄電池</p>
+          <span class="rel-no">03</span>
+        </a>
+        <a class="rel" href="#">
+          <p class="rel-en">REPOWERING</p>
+          <p class="rel-jp">太陽光発電リパワリング</p>
+          <span class="rel-no">04</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <div class="logo" style="margin-bottom:16px;">
+            <span class="logo-mark" aria-hidden="true"></span>
+            <span>
+              <span class="logo-text">テクノナガイソラーレ</span>
+              <span class="logo-en">TECHNO NAGAI SOLARE</span>
+            </span>
+          </div>
+          <p>株式会社テクノナガイソラーレ</p>
+          <p>〒950-0841 新潟県新潟市東区中野山4-16-17</p>
+          <p>TEL：025-250-1443　FAX：025-250-1442</p>
+        </div>
+        <div>
+          <h4>サービス</h4>
+          <ul>
+            <li>法人向け太陽光</li>
+            <li>法人向け0円プラン</li>
+            <li>O&amp;M（運用・保守・点検）</li>
+            <li>太陽光発電リパワリング</li>
+            <li>系統用蓄電池</li>
+            <li>住宅向け太陽光</li>
+          </ul>
+        </div>
+        <div>
+          <h4>会社情報</h4>
+          <ul>
+            <li>会社案内</li>
+            <li>お知らせ</li>
+            <li>お問い合わせ</li>
+            <li>プライバシーポリシー</li>
+          </ul>
+        </div>
+      </div>
+      <p class="copy">© Techno Nagai Solare</p>
+    </div>
+  </footer>
+</body>
+</html>
